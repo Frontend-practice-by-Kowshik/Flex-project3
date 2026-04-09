@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speech to Text Project</title>
+    <style>
+      .container {
+        font-family: Arial;
+        padding: 10px;
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Speech to Text Converter</h1>
+
+      <h2>Project Overview</h2>
+      <p>
+        This project converts spoken audio into text using Python. It uses
+        speech recognition technology to capture voice input through a
+        microphone and transform it into readable text.
+      </p>
+
+      <h2>Objectives</h2>
+      <ul>
+        <li>Capture real-time voice input</li>
+        <li>Convert speech into text</li>
+        <li>Handle errors for better reliability</li>
+      </ul>
+
+      <h2>Technologies Used</h2>
+      <ul>
+        <li>Python</li>
+        <li>SpeechRecognition Library</li>
+        <li>PyAudio</li>
+      </ul>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Real-time speech recognition</li>
+        <li>Microphone-based input</li>
+        <li>Integration with Google Speech API</li>
+        <li>
+          Exception handling for:
+          <ul>
+            <li>Unrecognized speech</li>
+            <li>API request errors</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Sample Code</h2>
+      <code>
+        import speech_recognition as sr<br />
+        r = sr.Recognizer()<br />
+        with sr.Microphone() as source:<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;print("Speak Anything:")<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;audio = r.listen(source)<br /><br />
+        try:<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;print("audio file contains " +
+        r.recognize_google(audio))<br />
+        except sr.UnknownValueError:<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;print("Google Speech Recognition could not
+        understand audio")<br />
+        except sr.RequestError:<br />
+        &nbsp;&nbsp;&nbsp;&nbsp;print("Could not get results from Google Speech
+        Recognition")<br />
+      </code>
+
+      <h2>Workflow</h2>
+      <ol>
+        <li>Initialize the recognizer</li>
+        <li>Capture audio using microphone</li>
+        <li>Process audio input</li>
+        <li>Convert speech to text using Google API</li>
+        <li>Handle errors using exception handling</li>
+      </ol>
+
+      <h2>Conclusion</h2>
+      <p>
+        This project demonstrates how speech recognition can be used to build
+        interactive and user-friendly applications. It highlights the importance
+        of handling errors to improve system reliability and accuracy.
+      </p>
+
+      <p class="highlight">
+        Developed using Python for real-time speech recognition applications.
+      </p>
+    </div>
+  </body>
+</html>
